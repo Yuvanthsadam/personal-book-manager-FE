@@ -24,9 +24,9 @@ import {
   LoginPayload,
   RegisterPayload,
   User,
-} from "@/app/types/auth";
+} from "@/types/auth";
 
-import { AuthContextType } from "@/app/types/context";
+import { AuthContextType } from "@/types/context";
 
 const AuthContext = createContext<
   AuthContextType | undefined

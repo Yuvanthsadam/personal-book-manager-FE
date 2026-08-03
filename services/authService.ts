@@ -5,7 +5,7 @@ import {
   LoginPayload,
   MeResponse,
   RegisterPayload,
-} from "../app/types/auth";
+} from "../types/auth";
 
 export const loginUser = (data: LoginPayload) =>
   api.post<AuthResponse>("/auth/login", data);
