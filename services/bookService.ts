@@ -1,22 +1,48 @@
 import api from "@/lib/axios";
 
-export const getBooks = () => api.get("/books");
+import { ApiResponse } from "@/types/common";
 
-export const createBook = (data: unknown) =>
-  api.post("/books", data);
+import {
+  Book,
+  CreateBookPayload,
+} from "@/types/book";
 
-export const updateBook = (
+export const getBooks = async () => {
+  const response =
+    await api.get<ApiResponse<Book[]>>(
+      "/books"
+    );
+
+  return response.data.data;
+};
+
+export const createBook = async (
+  payload: CreateBookPayload
+) => {
+  const response =
+    await api.post<ApiResponse<Book>>(
+      "/books",
+      payload
+    );
+
+  return response.data.data;
+};
+
+export const updateBook = async (
   id: string,
-  data: unknown
-) => api.put(`/books/${id}`, data);
+  payload: CreateBookPayload
+) => {
+  const response =
+    await api.put<ApiResponse<Book>>(
+      `/books/${id}`,
+      payload
+    );
 
-export const deleteBook = (id: string) =>
-  api.delete(`/books/${id}`);
+  return response.data.data;
+};
 
-export const updateBookStatus = (
-  id: string,
-  status: string
-) =>
-  api.patch(`/books/${id}/status`, {
-    status,
-  });
+export const deleteBook = async (
+  id: string
+) => {
+  return api.delete(`/books/${id}`);
+};

@@ -1,7 +1,7 @@
 import "./globals.css";
 
 import { AuthProvider } from "@/context/AuthContext";
-
+import QueryProvider from "@/providers/QueryProvider"; // 1. Import QueryProvider
 import { Toaster } from "react-hot-toast";
 
 export const metadata = {
@@ -17,12 +17,10 @@ export default function RootLayout({
     <html lang="en">
       <body>
         <AuthProvider>
-          <Toaster
-            position="top-right"
-            reverseOrder={false}
-          />
-
-          {children}
+          <QueryProvider> {/* Wrap children inside QueryProvider */}
+            <Toaster position="top-right" reverseOrder={false} />
+            {children}
+          </QueryProvider>
         </AuthProvider>
       </body>
     </html>
